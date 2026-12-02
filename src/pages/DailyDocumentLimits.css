@@ -1,0 +1,96 @@
+.admin-shell .daily-limits {
+  --daily-border: #e9d5c1;
+  --daily-ink: #432a18;
+  --daily-muted: #72543f;
+  border: 1px solid var(--daily-border);
+  border-radius: 18px;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  background: #fffdf9;
+  box-shadow: 0 8px 24px #613c1710;
+}
+
+.daily-limits-header {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--daily-border);
+}
+
+.daily-limits-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #f8e5d1;
+  color: #744420;
+}
+
+.daily-limits-header h2,
+.daily-limits-layout h3 {
+  margin: 0;
+  color: var(--daily-ink);
+}
+
+.daily-limits-header h2 { font-size: 1.23rem; }
+.daily-limits-header p { margin: .2rem 0 0; font-size: .85rem; color: var(--daily-muted); }
+.daily-limits-layout h3 { font-size: .97rem; }
+
+.daily-limits-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, .42fr);
+  align-items: start;
+  gap: 1.25rem;
+  padding-top: 1rem;
+}
+
+.daily-limits-list-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .65rem; }
+.daily-limits-count {
+  padding: .2rem .65rem;
+  border-radius: 999px;
+  background: #faeddf;
+  color: #704522;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.admin-shell .daily-limits .compact-selection-tools { gap: .8rem; margin: .45rem 0 .6rem; }
+.admin-shell .daily-limits .compact-selection-tools button { min-height: 38px; border-radius: 8px; padding: .3rem .45rem; }
+.admin-shell .daily-limits .compact-selection-tools button:hover:not(:disabled) { background: #fff1e1; }
+.admin-shell .daily-limits .compact-document-list { border: 0; grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+
+.admin-shell .daily-limits .compact-limit-row {
+  min-height: 48px;
+  padding: .5rem .65rem;
+  border: 1px solid #eeddd0;
+  border-radius: 12px;
+  background: #fff;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.admin-shell .daily-limits .compact-limit-row:hover,
+.admin-shell .daily-limits .compact-limit-row:focus-within { border-color: #cb9a70; background: #fff8ef; }
+.admin-shell .daily-limits .compact-limit-row.selected { border-color: #bd8652; background: #feeddc; box-shadow: inset 3px 0 #b57037; }
+
+.admin-shell .daily-limits .daily-limit-badge { padding: .16rem .5rem; border-radius: 999px; font-size: .73rem; font-weight: 700; }
+.admin-shell .daily-limits .daily-limit-limited { background: #f4e6d8; color: #684222; }
+.admin-shell .daily-limits .daily-limit-unlimited { background: #e5f3e8; color: #31563a; }
+.admin-shell .daily-limits .daily-limit-paused { background: #fae5df; color: #853829; }
+
+.daily-limits-editor { padding: .95rem; border: 1px solid var(--daily-border); border-radius: 13px; background: #fff7ed; }
+.admin-shell .daily-limits .compact-limit-controls { display: grid; gap: .75rem; margin: .85rem 0 0; padding: 0; border: 0; }
+.admin-shell .daily-limits .compact-limit-controls > .field { min-width: 0; width: 100%; }
+.daily-limits-reset { display: flex; align-items: flex-start; gap: .4rem; margin: 1rem 0 .85rem; color: var(--daily-muted); font-size: .78rem; line-height: 1.45; }
+.daily-limits-reset svg { flex-shrink: 0; }
+.admin-shell .daily-limits .compact-update-limits { display: flex; width: 100%; justify-content: center; gap: .45rem; }
+.daily-limits .compact-settings-success { animation: daily-limit-feedback 170ms ease-out; }
+@keyframes daily-limit-feedback { from { opacity: .4; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 880px) {
+  .daily-limits-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-shell .daily-limits .compact-limit-row { transition: none; }
+  .daily-limits .compact-settings-success { animation: none; }
+}

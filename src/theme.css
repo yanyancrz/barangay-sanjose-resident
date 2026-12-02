@@ -1,0 +1,89 @@
+/* Shared warm brand surfaces with dark, readable foregrounds. */
+:root {
+  --brand-orange: #ff8a1f;
+  --brand-peach: #ffa441;
+  --brand-sand: #ffc17e;
+  --brand-cream: #ffe4c5;
+  --brand-pale: #fff0de;
+  --brand-ink: #542b13;
+  --brand-muted: #805c42;
+  --page-background: #fff4e9;
+  color: var(--brand-ink);
+  background: var(--page-background);
+}
+h1, h2, h3 { color: var(--brand-ink); }
+p, .muted, .breadcrumb, .location, .demo-banner, .stat-card > small,
+.stat-card > div > span, .field small, .table-document small, footer { color: var(--brand-muted); }
+.brand { color: var(--brand-ink); }
+.brand-mark { background: transparent; width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; }
+.brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.mobile-brand { display: none; }
+.art-logo img { display: block; margin-inline: auto; object-fit: contain; }
+.sidebar { background: #fffaf5; border-right-color: #ffd5ad; }
+.topbar { position: sticky; top: 0; z-index: 30; flex-shrink: 0; background: #fffaf5; border-bottom-color: #ffdec0; }
+.sidebar-help { background: #ffe8cf; border-color: #ffd1a3; }
+.sidebar-help a, .sidebar-help .help-icon { color: #8d4b18; }
+nav a.active, .mobile-bottom-nav a.active { background: #ff9c3d; color: #542407; }
+nav a.active::before { background: #c84b0b; }
+nav a:hover, .mobile-bottom-nav a:hover { background: #ffe4c5; }
+nav a.active:hover, .mobile-bottom-nav a.active:hover { background: #ffad5b; }
+.nav-count { background: var(--brand-sand); color: #754116; }
+.hero { background: linear-gradient(112deg, #ff881a, #ffa13b 64%, #ffb75e); box-shadow: 0 6px 20px #e6771820; }
+.hero h2 { color: #4e2e13; }
+.hero p { color: #67401e; }
+.hero-pill { color: #68300c; background: #fff0dea6; border-color: #ffffff70; }
+.hero-pill span { background: #a55b16; }
+.hero-foot { color: #70491f; }
+.hero-art { opacity: .8; }
+.hero .button.white { background: #fffdf2; color: #704017; border-color: #fff8dc; }
+.hero .button.white:hover { background: var(--brand-pale); }
+.button.primary { background: var(--brand-orange); color: #542407; border-color: #ed7810; }
+.button.primary:hover { background: #ffa13b; box-shadow: 0 4px 12px #de651b28; }
+.button.secondary { color: #80552a; border-color: #ead5b7; }
+.panel, .quick-document, .stat-card { background: #fffaf5; border-color: #ffd9b6; }
+.doc-icon { background: #ffddb8; border-color: #ffc58b; color: #b54b0b; }
+.quick-document:hover { border-color: #f99435; }
+.text-link, .section-heading > a, .back-link, .notification-panel a { color: #ac440b; }
+.blue { background: #ffddb8; color: #ad430a; }
+.amber { background: #ffe4c5; color: #a34a0b; }
+.purple { background: #ffdfc9; color: #b44b16; }
+.how-card { background: #ffe7cd; border-color: #ffce9d; }
+.how-card > .eyebrow, .how-step p { color: #846747; }
+.how-step > b { color: #8c571d; background: #fffaf0; border-color: #e5c58e; }
+.how-step h3, .how-card > a:not(.button) { color: #80501f; }
+.notice { background: #fff8e5; border-color: #f0dfbc; color: #80603b; }
+.section-number { background: #ffdfbb; color: #9c460d; }
+.stepper span.active { color: #8b5018; }
+.stepper .active b { color: #542407; background: var(--brand-orange); border-color: #ed7810; }
+.check input { accent-color: #c8520d; }
+.field input:focus-visible, .field textarea:focus-visible, .field select:focus-visible,
+button:focus-visible, a:focus-visible, summary:focus-visible { outline-color: #c8520d; }
+.field small.error, .error { color: #ba534b; }
+.search {
+  border-color: #f1d9c2;
+  border-radius: 10px;
+  transition: border-color .18s, box-shadow .18s;
+}
+.search:focus-within {
+  border-color: #eaa96c;
+  box-shadow: 0 0 0 2px #ff8a1f14;
+}
+.search input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+@media (max-width: 700px) {
+  .topbar { gap: 12px; }
+  .topbar > div:first-child { min-width: 0; }
+  .topbar-right { flex-shrink: 0; }
+  .mobile-brand { display: block; flex-shrink: 0; }
+  .mobile-brand img { display: block; width: 34px; height: 34px; object-fit: contain; }
+  .breadcrumb { min-width: 0; overflow: hidden; }
+  .breadcrumb-root, .breadcrumb-divider { display: none; }
+  .breadcrumb strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hero-art .art-logo img { width: 24px; height: 24px; }
+  .hero-art { opacity: .2; }
+  .mobile-bottom-nav { border-top-color: #ffc88f; background: #fff0df; }
+  .mobile-bottom-nav a { color: #806346; }
+  .quick-documents, .document-list-scroll { scrollbar-color: #f99c46 #fff0de; }
+}

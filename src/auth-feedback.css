@@ -1,0 +1,53 @@
+.auth-activity-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:#fff7ecdd;backdrop-filter:blur(5px);cursor:progress}
+.auth-activity-card{width:min(100%,340px);padding:32px 26px;background:#fffdf9;border:1px solid #f0d9c0;border-radius:22px;box-shadow:0 18px 60px #75401915;text-align:center;color:#623715}
+.auth-activity-icon{display:grid;place-items:center;width:66px;height:66px;border-radius:20px;margin:0 auto 21px;background:#fff0db;color:#d86b13}
+.auth-activity-card strong{display:block;font-size:20px;letter-spacing:-.4px}
+.auth-activity-card p{font-size:12px;line-height:1.8;color:#967252;margin:10px 0 22px}
+.auth-activity-track{height:4px;overflow:hidden;background:#f8e7d3;border-radius:99px}
+.auth-activity-track span{display:block;height:100%;width:36%;border-radius:inherit;background:#f68b28}
+.portal-logout,.registration-home{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.auth-submit:disabled,.portal-logout:disabled,.registration-home:disabled,.admin-sidebar-foot button:disabled{cursor:wait}
+.auth-input input:disabled{opacity:.7;cursor:wait}
+:is(.portal-logout,.profile-logout,.registration-home,.admin-sidebar-foot button){border-radius:9px}
+:is(.portal-logout,.profile-logout,.registration-home,.admin-sidebar-foot button):focus-visible{outline:2px solid #c56416;outline-offset:3px;background:#fff0dc;color:#99420c}
+@media(hover:hover) and (pointer:fine){
+  :is(.portal-logout,.profile-logout,.registration-home,.admin-sidebar-foot button):hover:not(:disabled){background:#ffe8cc;border-color:#efa65e;color:#99420c;box-shadow:0 4px 12px #a9541417}
+}
+@media(prefers-reduced-motion:no-preference){
+  :is(.portal-logout,.profile-logout,.registration-home,.admin-sidebar-foot button){transition:background-color 180ms,border-color 180ms,color 180ms,box-shadow 180ms,transform 180ms}
+  @media(hover:hover) and (pointer:fine){
+    :is(.portal-logout,.profile-logout,.registration-home,.admin-sidebar-foot button):hover:not(:disabled){transform:translateY(-2px)}
+  }
+  :is(.portal-logout,.profile-logout,.registration-home,.admin-sidebar-foot button):active:not(:disabled){transform:translateY(0) scale(.98)}
+}
+.auth-activity-card .spin{animation:spin 900ms linear infinite}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes auth-progress{from{transform:translateX(-110%)}to{transform:translateX(390%)}}
+  .auth-activity-overlay{animation:portal-fade 140ms ease-out backwards}
+  .auth-activity-card{animation:portal-pop 240ms var(--motion-ease,ease-out) backwards}
+  .auth-activity-track span{animation:auth-progress 1400ms ease-in-out infinite}
+}
+@media(min-width:801px){
+  .auth-main{overflow-x:hidden}
+  .auth-submit{transition:background-color 180ms,box-shadow 200ms,transform 180ms}
+  .auth-submit:disabled{background:#f4ba7b;border-color:#edb67c;opacity:1;color:#75401a;box-shadow:none}
+  .auth-submit[aria-busy=true]{gap:10px}
+}
+@media(min-width:801px) and (prefers-reduced-motion:no-preference){
+  @keyframes auth-desktop-card{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes auth-desktop-copy{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .auth-main>.auth-card{animation:auth-desktop-card 420ms 50ms var(--motion-ease,ease-out) backwards}
+  .auth-story .auth-brand{animation:portal-fade 400ms ease-out backwards}
+  .auth-story .auth-story-copy{animation:auth-desktop-copy 550ms 80ms var(--motion-ease,ease-out) backwards}
+  .auth-story-features>span{animation:auth-desktop-copy 450ms 160ms var(--motion-ease,ease-out) backwards}
+  .auth-story-features>span:nth-child(2){animation-delay:210ms}
+  .auth-story-features>span:nth-child(3){animation-delay:260ms}
+  .auth-story-footer{animation:portal-fade 450ms 200ms ease-out backwards}
+  .auth-card .auth-field{animation:auth-desktop-copy 350ms 120ms var(--motion-ease,ease-out) backwards}
+  .auth-card .auth-field:nth-child(2){animation-delay:160ms}
+  .auth-card .auth-field:nth-child(3){animation-delay:200ms}
+}
+@media(prefers-reduced-motion:reduce){
+  .auth-activity-card .spin,.auth-activity-overlay,.auth-activity-card,.auth-activity-track span{animation:none!important}
+  .auth-activity-track span{width:100%;opacity:.65}
+}

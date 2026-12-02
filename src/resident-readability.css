@@ -1,0 +1,122 @@
+/* Resident-only reading sizes and contrast. Admin and certificate printouts keep their own styles. */
+.app,.registration-shell,.resident-auth {
+  --resident-ink:#30271f;
+  --resident-secondary:#534536;
+  --resident-link:#79370b;
+  color:var(--resident-ink);
+  font-size:16px;
+  line-height:1.65;
+}
+.app :is(h1,h2,h3),.registration-shell :is(h1,h2,h3),.resident-auth :is(h1,h2,h3) { color:var(--resident-ink); }
+.app h2 { font-size:21px;line-height:1.45; }
+.app h3 { font-size:17px;line-height:1.5; }
+.app p,.registration-shell p,.resident-auth .auth-card>p { color:var(--resident-secondary);font-size:16px;line-height:1.75; }
+.app :is(.muted,.breadcrumb,.location,.demo-banner,.form-actions>.muted),
+.registration-shell :is(.registration-info,.registration-privacy,.registration-reference),
+.resident-auth :is(.auth-footer,.auth-privacy,.auth-switch,.auth-otp-notice) { color:var(--resident-secondary);font-size:14px;line-height:1.7; }
+.app :is(.page-heading p,.hero p,.help-layout details p) { font-size:16px;line-height:1.75; }
+.app :is(.eyebrow,.portal-label) { color:#62401e;font-size:12px;letter-spacing:1px; }
+.app .brand small { color:#61472e;font-size:10px; }
+.app .sidebar nav a,.app .sidebar-bottom>a { font-size:15px;font-weight:600;line-height:1.6;color:#473222; }
+.app .sidebar nav a.active { color:#512707;font-weight:750; }
+.app .nav-count { color:#64350e;font-size:12px; }
+.app .sidebar-help h3 { font-size:16px; }
+.app .sidebar-help p,.app .sidebar-help a { font-size:14px;line-height:1.7;color:var(--resident-secondary); }
+.app .resident strong { font-size:14px;color:var(--resident-ink); }
+.app .resident small { font-size:12px;color:var(--resident-secondary); }
+.app .portal-logout { font-size:15px; }
+.app .mobile-bottom-nav a { color:#4b3523; }
+.app .mobile-bottom-nav a span { font-size:13px;font-weight:650;line-height:1.4; }
+.app .mobile-bottom-nav a.active { color:#492108;font-weight:750; }
+.app :is(.button,.text-link,.section-heading>a,.how-card>a,.quick-document .text-link) { font-size:15px;line-height:1.5; }
+.app .button { min-height:44px; }
+.app :is(.button.secondary,.text-link,.section-heading>a,.quick-document .text-link) { color:var(--resident-link);font-weight:650; }
+.app .hero h2 { color:#40230f; }
+.app .hero-foot { color:#51331a;font-size:13px;line-height:1.65;flex-wrap:wrap; }
+.app .hero-pill { color:#563514;font-size:12px; }
+.app .stat-card { min-width:0; }
+.app .stat-card>div>span { color:#4e3c2c;font-size:14px;line-height:1.5; }
+.app .stat-card strong { color:#382719;font-size:32px; }
+.app .stat-card>small { color:#5b4938;font-size:13px;line-height:1.6; }
+.app .quick-document h3,.app .catalog-grid .quick-document h2 { font-size:17px;line-height:1.5;color:#35281c; }
+.app .quick-document p,.app .catalog-grid .quick-document p { font-size:14px;line-height:1.7;color:#554434; }
+.app .how-step h3 { font-size:16px; }
+.app .how-step p { font-size:14px;line-height:1.7; }
+.app .search input,.app .catalog-toolbar select { font-size:16px;color:var(--resident-ink); }
+.app .field label,.registration-shell .registration-field label { color:#382a1e;font-size:16px;font-weight:650;line-height:1.6; }
+.app .field :is(input,select,textarea),.registration-shell .registration-field :is(input,select,textarea) { color:var(--resident-ink);font-size:16px;line-height:1.6; }
+.app .field small,.registration-shell .registration-field small { color:#574737;font-size:14px;line-height:1.7; }
+.app input::placeholder,.app textarea::placeholder,.registration-shell input::placeholder,.resident-auth input::placeholder { color:#756453;opacity:1; }
+.app .check { color:#443323;font-size:15px;line-height:1.7; }
+.app .stepper span { color:#60462e;font-size:14px;line-height:1.6; }
+.app .optional { color:#654b32;font-size:13px; }
+.app .notice,.app .notice p { color:#493420;font-size:15px;line-height:1.75; }
+.app th { color:#44301e;font-size:14px;font-weight:750; }
+.app td { color:#3c3025;font-size:15px;line-height:1.7; }
+.app .table-document strong { font-size:15px;color:#38281a; }
+.app .table-document small { font-size:13px;color:#604b37; }
+.app .badge { font-size:13px;font-weight:700;line-height:1.6; }
+.app .badge.pending { color:#77400a; }
+.app .badge.processing { color:#715109; }
+.app .badge.ready { color:#285630; }
+.app .badge.completed { color:#4f3978; }
+.app .badge.rejected { color:#912e22; }
+.app :is(.review-grid,.registration-review-grid) dt { color:#5a4431;font-size:14px;line-height:1.6; }
+.app :is(.review-grid,.registration-review-grid) dd { color:#30271f;font-size:16px;line-height:1.7;overflow-wrap:anywhere; }
+.app .saved-history li>span:not(.badge) { color:#5a4635;font-size:13px;line-height:1.7; }
+.app .saved-history li>p { color:#443426;font-size:15px; }
+.app .resident-id-summary,.app .resident-id-summary span { color:#574332;font-size:14px; }
+.app .resident-id-summary code { color:#42301e;font-size:14px; }
+.app footer { color:#5f4a37;font-size:12px;line-height:1.7; }
+.app .resident-notification-header h2 { font-size:20px; }
+.app .resident-notification-header p { color:#55422f;font-size:14px; }
+.app .resident-notification-toolbar button { color:#78380c;font-size:13px; }
+.app .resident-notification-title strong { font-size:15px;color:#35271c; }
+.app .resident-notification-document { color:#4e3927;font-size:14px; }
+.app .resident-notification-content>p { color:#504032;font-size:14px;line-height:1.75; }
+.app .resident-notification-content time { color:#63503f;font-size:12px; }
+.app .resident-notification-content>a { color:#763308;font-size:14px; }
+.app .resident-notification-footer,.app .resident-notification-footer .button { font-size:13px; }
+.app .resident-notification-empty p { color:#574333;font-size:14px; }
+.app .resident-alert-heading strong { color:#382719;font-size:16px; }
+.app .resident-pickup-alert>p { color:#4d3928;font-size:15px;line-height:1.75; }
+.app .resident-pickup-alert>a { color:#78350a;font-size:15px; }
+.app .resident-notification-item-actions .icon-button { min-width:30px;height:30px; }
+.resident-auth .auth-field label { color:#382a1e;font-size:16px;font-weight:650; }
+.resident-auth .auth-input input { color:#30271f;font-size:16px;min-height:48px; }
+.resident-auth .auth-field small { color:#5a4635;font-size:14px;line-height:1.7; }
+.resident-auth :is(.auth-submit,.auth-mobile-tabs a) { font-size:16px;min-height:46px; }
+.resident-auth .auth-submit { color:#42220e;font-weight:750; }
+.resident-auth .auth-switch a,.resident-auth .auth-forgot { color:#79370b;font-size:15px;font-weight:650; }
+.resident-auth :is(.auth-eyebrow,.auth-mobile-kicker) { color:#61401e;font-size:11px; }
+.resident-auth .auth-mobile-welcome p { color:#573012;font-size:15px;line-height:1.7; }
+.resident-auth .auth-mobile-welcome h1>span { color:#4b270f;text-shadow:none; }
+.resident-auth .auth-mobile-tabs a { color:#5c3b21; }
+.resident-auth .auth-mobile-tabs a.active { color:#72320b; }
+.resident-auth .auth-story-copy p { color:#51351f;font-size:16px;line-height:1.8; }
+.resident-auth .auth-story-features span { color:#51351f;font-size:15px;line-height:1.7; }
+.resident-auth .auth-story-footer { color:#51351f;font-size:14px; }
+.resident-auth .auth-story-footer small { color:#60452e;font-size:13px; }
+.registration-shell .registration-stepper :is(span,small),.registration-shell .registration-section p { color:#564332;font-size:14px;line-height:1.7; }
+.registration-shell .registration-review-grid dt { color:#5b4531;font-size:14px; }
+.registration-shell .registration-review-grid dd { color:#33271c;font-size:16px;line-height:1.7; }
+.registration-shell .registration-button { font-size:16px;min-height:44px; }
+.app .registration-upload h3,.registration-shell .registration-upload h3 { color:#37291d;font-size:16px; }
+.app .registration-dropzone :is(small,span),.registration-shell .registration-dropzone :is(small,span) { color:#5d4835;font-size:14px;line-height:1.7; }
+.app .resident-document-copy h3 { color:#34271c;font-size:16px; }
+.app .resident-document-copy p,.app .resident-file-name { color:#4e3a29;font-size:14px;line-height:1.7; }
+.app .resident-document-copy small,.app .resident-preview-notice,.registration-shell .resident-preview-notice { color:#584330;font-size:13px;line-height:1.7; }
+.app .error,.app .registration-error,.app .field small.error,.registration-shell .registration-error,.resident-auth .auth-error,.resident-auth .auth-field small.auth-error { color:#a12c20;font-size:14px; }
+.app .success-text { color:#285b35;font-size:14px; }
+@media(max-width:700px) {
+ .app h2 { font-size:20px; }
+ .app .page-heading h1 { font-size:27px; }
+ .app .stat-card strong { font-size:29px; }
+ .app .stat-card>div>span { font-size:13px; }
+ .app .stat-card>small { font-size:12px; }
+ .app .quick-document h3,.app .catalog-grid .quick-document h2 { font-size:16px; }
+ .app .breadcrumb { font-size:13px; }
+ .app .stepper { flex-wrap:wrap;row-gap:10px; }
+ .app .stepper span { font-size:13px; }
+ .app .resident-notification-scroll { max-height:calc(100dvh - 345px); }
+}

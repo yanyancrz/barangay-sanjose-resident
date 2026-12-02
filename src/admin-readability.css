@@ -1,0 +1,87 @@
+/* Admin-only contrast and readable metadata; resident pages and printouts are unchanged. */
+.admin-shell {
+  --admin-ink: #29231f;
+  --admin-secondary: #53463b;
+  --admin-link: #793b10;
+  color: var(--admin-ink);
+}
+.admin-shell :is(h1,h2,h3,h4) { color: var(--admin-ink); }
+.admin-shell p,
+.admin-shell .muted,
+.admin-shell .admin-count-note,
+.admin-shell .admin-pagination,
+.admin-shell .admin-empty,
+.admin-shell .admin-loading,
+.admin-shell .admin-pending-help,
+.admin-shell .admin-footer { color: var(--admin-secondary); }
+.admin-shell .admin-heading p { font-size: 14px; line-height: 1.8; }
+.admin-shell :is(.muted,.admin-count-note,.admin-pagination,.admin-empty,.admin-loading,.admin-pending-help,.admin-footer) { font-size: 12px; line-height: 1.8; }
+.admin-shell .eyebrow { color: #70401d; font-weight: 700; }
+.admin-shell .admin-brand { color: #482b15; }
+.admin-shell .admin-brand small { color: var(--admin-secondary); }
+.admin-shell .admin-sidebar nav a { color: #493a2e; font-size: 13px; font-weight: 550; }
+.admin-shell .admin-sidebar nav a.active,
+.admin-shell .admin-sidebar nav .admin-document-subnav a.selected { color: #652f0a; font-weight: 750; }
+.admin-shell .admin-sidebar nav .admin-document-subnav a { color: #503b29; font-size: 12px; line-height: 1.7; }
+.admin-shell .admin-sidebar-foot,
+.admin-shell .admin-sidebar-foot > span,
+.admin-shell .admin-topbar,
+.admin-shell .admin-topbar > span:first-child { color: var(--admin-secondary); }
+.admin-shell .admin-sidebar-foot > span { font-size: 12px; }
+.admin-shell .admin-topbar { font-size: 12px; }
+.admin-shell .admin-sidebar-foot button,
+.admin-shell .admin-mobile-logout,
+.admin-shell .back-link,
+.admin-shell .section-heading > a,
+.admin-shell .button.secondary,
+.admin-shell .registration-button.outline { color: var(--admin-link); font-weight: 650; }
+.admin-shell .admin-pending-count { color: #3d220e; background: #ffd19b; border: 1px solid #bb793d; font-size: 12px; }
+.admin-shell .admin-metric > span { color: #503d2d; font-size: 14px; font-weight: 550; }
+.admin-shell .admin-metric > strong { color: #71330d; }
+.admin-shell .admin-bars > div > div { color: #493a2e; font-size: 14px; }
+.admin-shell .admin-bars strong { color: #75370b; }
+.admin-shell .field label { color: #3d3026; font-size: 13px; font-weight: 650; }
+.admin-shell .field small { color: var(--admin-secondary); font-size: 12px; line-height: 1.7; }
+.admin-shell :is(input,select,textarea) { color: #30271f; border-color: #c8ad94; }
+.admin-shell :is(input,textarea)::placeholder { color: #6b5b4c; opacity: 1; }
+.admin-shell input[readonly] { color: #53463b; background: #f7f0e7; }
+.admin-shell .search { color: #66503d; border-color: #c8ad94; }
+.admin-shell .admin-review > .muted { color: var(--admin-secondary); font-size: 12px; }
+.admin-shell .notice { color: #584013; font-size: 12px; line-height: 1.8; }
+.admin-shell .check { color: #493628; font-size: 13px; }
+.admin-shell .admin-resident-meta small { color: #594738; font-size: 12px; font-weight: 600; }
+.admin-shell .admin-resident-meta strong,
+.admin-shell .admin-resident-meta code { color: var(--admin-ink); }
+.admin-shell :is(.review-grid,.registration-review-grid) dt { color: #594738; font-size: 12px; font-weight: 600; }
+.admin-shell :is(.review-grid,.registration-review-grid) dd { color: var(--admin-ink); font-size: 14px; line-height: 1.7; }
+.admin-shell .resident-details-panel .resident-id-summary { font-size: 12px; }
+.admin-shell .resident-id-summary > span,
+.admin-shell .resident-id-summary > code { color: #53402e; font-size: 12px; }
+.admin-shell .resident-document-copy :is(p,small),
+.admin-shell .resident-declaration-status { color: var(--admin-secondary); font-size: 12px; line-height: 1.8; }
+.admin-shell .saved-history li > span:not(.badge) { color: var(--admin-secondary); font-size: 12px; }
+.admin-shell .saved-history li > p { color: #392d24; font-size: 13px; }
+.admin-shell table th { color: #352a22; }
+.admin-shell table td,
+.admin-shell table td code { color: #352b23; }
+.admin-shell table td strong { color: #29231f; }
+.admin-shell table td small { color: #53463b; }
+.admin-shell table td > a { color: #71330b; }
+.admin-shell .certificate-print-entry > small,
+.admin-shell .certificate-editor-help,
+.admin-shell .certificate-print-instructions,
+.admin-shell .certificate-editor-fields .field small { color: var(--admin-secondary); font-size: 12px; line-height: 1.8; }
+.admin-shell .certificate-editor-fields h3,
+.admin-shell .certificate-preview-toolbar > span { color: #4c3524; }
+.admin-shell :is(.error,.registration-error,[role="alert"]),
+.admin-shell .field small.error { color: #962d26; }
+.admin-shell :is(button,input,select,textarea):disabled { opacity: 1; color: #65564a; background-color: #eee5d9; border-color: #cdbda9; cursor: not-allowed; }
+.admin-shell button[aria-busy="true"] { cursor: wait; }
+.admin-shell :is(a,button,input,select,textarea):focus-visible { outline: 2px solid #97440c; outline-offset: 3px; }
+.admin-shell .search input:focus-visible { outline: none; }
+.admin-shell .search:focus-within { border-color: #97440c; box-shadow: 0 0 0 3px #97440c22; }
+@media(max-width:760px) {
+  .admin-shell .admin-sidebar nav a { font-size: 12px; }
+  .admin-shell .admin-heading p { font-size: 13px; }
+  .admin-shell .admin-metric > span { font-size: 13px; }
+}

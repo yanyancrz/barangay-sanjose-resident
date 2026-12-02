@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { notificationPage } from '../src/utils/notificationPage.js';
+test('Eleven notifications show ten initially and expose the eleventh through Load more',()=>{const notes=Array.from({length:11},(_,id)=>({id,readAt:null}));const first=notificationPage(notes);assert.equal(first.items.length,10);assert.equal(first.hasMore,true);assert.equal(first.nextCursor,'legacy:10');const second=notificationPage(notes,10);assert.deepEqual(second.items,[notes[10]]);assert.equal(second.hasMore,false);assert.equal(second.nextCursor,null);});
+test('Legacy pages keep all returned notifications reachable without duplicates',()=>{const notes=Array.from({length:30},(_,id)=>({id,readAt:id%2?'2026-11-22':null}));const pages=[0,10,20].map(offset=>notificationPage(notes,offset));assert.deepEqual(pages.flatMap(page=>page.items).map(item=>item.id),notes.map(item=>item.id));assert.equal(pages[0].unreadCount,15);assert.equal(pages[2].hasMore,false);assert.equal(notificationPage(notes.slice(0,10)).hasMore,false);});
+test('Server pagination keeps its opaque cursor and unread/total metadata',()=>{const page={items:[{id:'notification'}],nextCursor:'opaque-server-cursor',hasMore:true,total:50,unreadCount:21};assert.equal(notificationPage(page),page);});
