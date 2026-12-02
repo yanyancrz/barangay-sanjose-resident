@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://kabarangay-api-andyssa-b9engrepdjetb8bp.koreacentral-01.azurewebsites.net/api/:path*"
+    },
+    {
+      "source": "/((?!api(?:/|$)|assets(?:/|$)|pwa(?:/|$)|.*\\.[^/]+$).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
