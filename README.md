@@ -4,7 +4,7 @@ React + Vite, JSX, Tailwind CSS, React Router, Lucide React, Axios, and React Co
 
 ## Run
 
-Start XAMPP MySQL and the ASP.NET Core API first; see [backend setup](../backend/README.md). Then:
+Run these commands to use the hosted API:
 
 ```powershell
 npm.cmd install
@@ -13,7 +13,7 @@ npm.cmd run build
 npm.cmd test
 ```
 
-The default API base is /api. Vite proxies requests to http://127.0.0.1:5080. No database connection is made from React. The build uses Vite's runner config loader because this Windows environment restricts parent-directory access during config bundling.
+The default API base is `/api`. Vite dev and preview forward those requests to `https://kabarangay-api.runasp.net`, keeping browser requests same-origin for session and CSRF cookies. The build uses Vite's runner config loader because this Windows environment restricts parent-directory access during config bundling.
 
 ## Account and profile flow
 
@@ -54,7 +54,7 @@ The server derives document ownership from its session. Frontend routing alone i
 
 The browser smoke test requires a locally installed Chrome and a running Vite server. It defaults to the Windows Chrome install and http://127.0.0.1:5173; override CHROME_PATH or PORTAL_URL if needed. All test data is fictional.
 
-Configure an index.html fallback for React Router routes and a same-origin /api reverse proxy when deploying. Never put database credentials or secrets into Vite environment variables.
+When deploying `dist`, forward `/api/*` to `https://kabarangay-api.runasp.net`, preserving the `/api` prefix. Configure an `index.html` fallback for React Router routes. Keep database credentials and secrets out of Vite environment variables.
 
 - node tests/admin.browser.cjs: explicit API mock for Admin navigation, details, request actions, reports, resident route denial, and responsive overflow. Requires Vite; set PORTAL_URL to its address.
 

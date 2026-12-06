@@ -1,4 +1,13 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-export default defineConfig({ plugins: [react(), tailwindcss()], server: { proxy: { '/api': { target: 'http://127.0.0.1:5080', changeOrigin: true } } } });
+
+const proxy = {
+  '/api': { target: 'https://kabarangay-api.runasp.net', changeOrigin: true },
+};
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  server: { proxy },
+  preview: { proxy },
+});
