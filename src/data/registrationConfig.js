@@ -1,4 +1,4 @@
-export const registrationSteps = ['Basic information', 'Address information', 'Supporting documents', 'Review profile'];
+export const registrationSteps = ['Basic information', 'Address information', 'Upload Supporting Documents', 'Review profile'];
 export const personalFields = [
   { id: 'firstName', label: 'First Name', autoComplete: 'given-name' },
   { id: 'middleName', label: 'Middle Name', autoComplete: 'additional-name', helper: 'If you have no middle name, enter N/A.' },
@@ -22,9 +22,10 @@ export const initialRegistration = {
   firstName: '', middleName: '', lastName: '', suffix: '', birthdate: '', sex: '', contactNumber: '', email: '',
   address: { houseNumber: '', street: '', subdivision: '', barangay: 'San Jose', municipality: 'Rodriguez', province: 'Rizal' },
 };
-export const acceptedIdTypes = ["Philippine National ID", "Driver’s License", 'Passport', 'UMID', 'SSS ID', 'GSIS ID', 'Postal ID', 'Voter’s ID', 'Senior Citizen ID', 'PWD ID'];
+export const BARANGAY_ID = 'Barangay ID';
+export const acceptedIdTypes = ["Philippine National ID", "Driver’s License", 'Passport', 'UMID', 'SSS ID', 'GSIS ID', 'Postal ID', 'Voter’s ID', 'Senior Citizen ID', 'PWD ID', BARANGAY_ID];
 export const documentCombinations = [
-  { id: 'A', title: 'Valid ID with San Jose address', description: 'Your valid ID shows your Barangay San Jose residential address.', additionalType: null },
+  { id: 'A', title: 'Valid ID with Barangay San Jose address', description: 'Upload a valid ID showing your Barangay San Jose residential address. Hold that same ID in your selfie.', additionalType: null },
   { id: 'B', title: 'Valid ID + HOA Certification', description: 'The HOA Certification confirms your Barangay San Jose residency.', additionalType: 'HOA Certification' },
   { id: 'C', title: 'Valid ID + Proof of Billing', description: 'The bill shows your Barangay San Jose residential address.', additionalType: 'Proof of Billing' },
 ];

@@ -11,7 +11,7 @@ export default function DocumentUpload({ label, file, error, onChange, onBusyCha
     const current = ++generation.current; setFileError('');
     if (files.length !== 1) { setBusy(false); onBusyChange(false); onChange(null); setFileError('Please select one file for this document.'); return; }
     const selected = files[0]; setBusy(true); onBusyChange(true); onChange(null);
-    const issue = await validateUpload(selected) || (mimeTypes && !mimeTypes.includes(uploadMimeType(selected)) ? 'Select a JPG, JPEG or PNG image for your ID picture. PDF is not accepted for the picture.' : '');
+    const issue = await validateUpload(selected, mimeTypes);
     if (current !== generation.current) return;
     setBusy(false); onBusyChange(false);
     if (issue) setFileError(issue); else onChange(selected.type ? selected : new File([selected], selected.name, { type: uploadMimeType(selected), lastModified: selected.lastModified }));

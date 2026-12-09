@@ -13,6 +13,6 @@ test('residency requires birthplace, actual starting year, signatories and valid
 });
 test('residency prints the supplied certification heading and verification purpose without good-moral claims',()=>{
   const html=buildResidencyPrintHtml({...ready,fullName:'<script>bad</script>'});
-  assert.ok(html.includes('BARANGAY CERTIFICATION'));assert.ok(html.includes('RESIDENCY VERIFICATION (SINCE 2010 UP TO PRESENT)'));assert.ok(html.includes('Birthdate'));assert.ok(html.includes('Birth Place'));assert.ok(html.includes('Issued by:'));assert.ok(html.includes('Forty-five (45)'));assert.ok(html.includes('Thumb mark'));
+  assert.ok(html.includes('BARANGAY CERTIFICATION'));assert.ok(html.includes('RESIDENCY VERIFICATION (SINCE 2010 UP TO PRESENT)'));assert.ok(html.includes('Birthdate'));assert.ok(html.includes('Birth Place'));assert.ok(html.includes('Noted by:'));assert.ok(html.includes('Forty-five (45)'));assert.ok(html.includes('Thumb mark'));
   assert.ok(!html.includes('GOOD MORAL CHARACTER'));assert.ok(!html.includes('Original request purpose'));assert.ok(html.includes('&lt;script&gt;'));assert.ok(!html.includes('<script>'));assert.ok(!html.includes('<img'));
 });

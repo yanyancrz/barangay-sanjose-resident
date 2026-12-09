@@ -8,6 +8,8 @@ export const residentService = {
     const data = new FormData();
     data.append('profile', JSON.stringify({ ...values, documentCombination: documents.option, idType: documents.idType, confirmed: documents.confirmed, idAddressDeclared: documents.idAddressDeclared }));
     data.append('validId', documents.validId);
+    data.append('validIdBack', documents.validIdBack);
+    data.append('selfieWithId', documents.selfieWithId);
     if (documents.option !== 'A') data.append('supportingFile', documents.supportingFile);
     const result = (await api.post('/residents/me/profile', data, { timeout: 60000 })).data;
     return { profile: result.profile, filesByDocumentId: {} };

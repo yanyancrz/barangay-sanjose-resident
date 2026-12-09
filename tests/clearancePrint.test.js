@@ -17,8 +17,8 @@ test('clearance output follows the supplied layout and escapes resident data',()
   const html=buildClearancePrintHtml({...clearanceDraft({values}),fullName:'<script>unsafe</script>',issueDate:'2026-11-18'});
   assert.ok(html.includes('BARANGAY CLEARANCE'));assert.ok(html.includes('Birth Place'));assert.ok(html.includes('MAY 15, 2000'));
   assert.ok(!html.includes('Name of Children'));assert.ok(!html.includes('Certificate of Cohabitation'));
-  assert.match(html, /<em>Punong Barangay<\/em><\/div><div class="captain clearance-secretary"><strong>_+<\/strong><em>Barangay Secretary<\/em>/);
-  assert.match(html, /\.clearance-secretary\{margin:14px auto 0 0;/);
+  assert.match(html, /<em>Punong Barangay<\/em><\/div><div class="secretary clearance-secretary"><span>Noted by:<\/span><div><strong>_+<\/strong><em>Barangay Secretary<\/em>/);
+  assert.match(html, /\.secretary\.clearance-secretary\{margin-top:14px\}/);
   assert.ok(buildClearancePrintHtml({...clearanceDraft({values}),secretaryName:'Secretary & Staff'}).includes('Secretary &amp; Staff'));
   assert.ok(html.includes('&lt;script&gt;'));assert.ok(!html.includes('<script>'));assert.ok(!html.includes('<img'));assert.ok(html.includes('size:8.5in 11in'));
 });

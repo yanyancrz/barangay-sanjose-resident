@@ -20,6 +20,10 @@ export default function DocumentPrint({request,initiallyOpen=false}){
   return <><section className="panel admin-section certificate-print-entry"><h2>Document template</h2><p>{template.name} · Short bond paper (8.5 × 11 in).</p><button className="button secondary" onClick={()=>setOpen(true)}><FileText size={17}/>Prepare print preview</button><small>Complete the missing details and review the certificate before printing.</small>{fulfillment.data?.record?.printedAt&&<p className="notice">Print confirmed. Issue date: {fulfillment.data.record.issueDate}. Valid until: {fulfillment.data.record.validUntil}.</p>}</section>{fulfillment.error&&<p className="error">{fulfillment.error}</p>}{open&&<PrintEditor request={request} template={template} fulfillment={fulfillment} onClose={()=>setOpen(false)}/>}</>;
 }
 const paragraphTemplate={name:'Certificate of Cohabitation — Paragraph format',draft:cohabitationParagraphDraft,validate:validateCohabitationParagraphPrint,html:buildCohabitationParagraphPrintHtml};
+const defaultSignatories = {
+  captainName: 'HON. GLENN S. EVANGELISTA',
+  secretaryName: 'SEC.MINERVA D. QUITA',
+};
 function PrintEditor({request,template:defaultTemplate,fulfillment,onClose}){
   const cohabitation=request.documentId==='cohabitation';
   const [layout,setLayout]=useState('detailed');
@@ -28,7 +32,10 @@ function PrintEditor({request,template:defaultTemplate,fulfillment,onClose}){
   const indigency=request.documentId==='indigency';
   const certification=request.documentId==='barangay-certification';
   const residency=request.documentId==='residency';
-  const dialog=useRef(null),frame=useRef(null);const [data,setData]=useState(()=>(cohabitation?cohabitationParagraphDraft(request):defaultTemplate.draft(request)));const [confirmed,setConfirmed]=useState(false),[overflow,setOverflow]=useState(false),[ready,setReady]=useState(false);
+  const dialog=useRef(null),frame=useRef(null);const [data,setData]=useState(()=>({
+    ...(cohabitation?cohabitationParagraphDraft(request):defaultTemplate.draft(request)),
+    ...defaultSignatories,
+  }));const [confirmed,setConfirmed]=useState(false),[overflow,setOverflow]=useState(false),[ready,setReady]=useState(false);
   const [printing,setPrinting]=useState(false),[failure,setFailure]=useState('');
   const record=fulfillment.data?.record;
   useEffect(()=>{if(fulfillment.data)setData(old=>({...old,issueDate:fulfillment.data.proposedIssueDate,validityDays:'45',orNumber:''}));},[fulfillment.data]);
