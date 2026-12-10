@@ -5,7 +5,7 @@ const birth = field('birthdate', 'Petsa ng Kapanganakan (Birthdate)', 'date', { 
 const place = field('birthplace', 'Lugar ng Kapanganakan (Birthplace)');
 const phone = field('contactNumber', 'Contact Number', 'tel', { helper: 'Use 09XXXXXXXXX or +639XXXXXXXXX.' });
 const purpose = field('purpose', 'Kahilingan (Purpose of Request)', 'textarea');
-const processor = field('requesterName', 'Pangalan ng Maglalakad / Mag-aasikaso (Person Processing)', 'text', { readOnly: true });
+const processor = field('requesterName', 'Pangalan ng Maglalakad / Mag-aasikaso (Person Processing)');
 const section = (title, fields) => ({ title, fields });
 const common = [name, address, birth, phone, purpose];
 const make = (id, title, description, icon, fields, priorityOptions = [], extra = {}) => ({ id, name: title, shortDescription: description, icon, fields, priorityOptions, requirements: ['Bring a valid identification document for staff verification.', 'Barangay staff will confirm any additional requirements and applicable fees.'], formTemplatePending: false, beneficiaryMode: 'self', ...extra });

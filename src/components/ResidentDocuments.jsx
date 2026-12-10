@@ -17,6 +17,24 @@ function FileThumbnail({ file, name }) {
   useEffect(() => setFailed(false), [file]);
   return <div className="resident-file-thumbnail">{file && file.type.startsWith('image/') && url && !failed ? <img src={url} alt={`Preview of ${name}`} onError={() => setFailed(true)}/> : file?.type === 'application/pdf' ? <FileText size={30} aria-label="PDF document"/> : <FileImage size={30}/>}</div>;
 }
+
+async function documentPreviewError(error) {
+  const { response } = error;
+  if (!response) return 'Cannot connect to the server. Try opening the file again.';
+  if (response.status === 401) return 'Your session expired. Log in again to open this file.';
+  if (response.status === 403) return 'Your account does not have access to this file.';
+  if (response.status === 410) return 'The uploaded file is missing from storage. Contact barangay support to have the file restored or replaced.';
+  if (response.status === 404) return 'This document could not be found. Refresh the page and try again. If it still fails, contact barangay support.';
+  if (response.data instanceof Blob && response.data.type.includes('json')) {
+    try {
+      const data = JSON.parse(await response.data.text());
+      return apiError({ response: { ...response, data } }, 'Could not load this document.');
+    } catch {
+      return 'Could not load this document.';
+    }
+  }
+  return apiError(error, 'Could not load this document.');
+}
 export function DocumentPreview({ document, file, onClose }) {
   const dialog = useRef(null); const titleId = useId(); const url = useTemporaryFileUrl(file);
   useEffect(() => { dialog.current?.showModal(); }, []);
@@ -37,7 +55,7 @@ export function ResidentDocumentList({ documents = [], filesByDocumentId = {}, d
     if (!file && document.storageStatus === 'saved') {
       setBusyId(document.documentId);
       try { const blob = await loadDocument(document.documentId); file = new File([blob], document.fileName, { type: document.mimeType }); }
-      catch (error) { setFailure(apiError(error, 'Could not load this document.')); return; }
+      catch (error) { setFailure(await documentPreviewError(error)); return; }
       finally { setBusyId(null); }
     }
     setPreview({ document, file });

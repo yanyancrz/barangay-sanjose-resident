@@ -1,0 +1,68 @@
+.signup-help {
+  margin-top: 18px;
+  border: 1px solid #eddbc9;
+  border-radius: 12px;
+  background: #fffaf4;
+  color: #583520;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.signup-help summary {
+  min-height: 44px;
+  padding: 10px 14px;
+  color: #85400e;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.signup-help summary svg {
+  margin: 0 5px 0 4px;
+  vertical-align: middle;
+}
+
+.signup-help-panel {
+  padding: 0 14px 14px;
+}
+
+.signup-help-panel h3,
+.signup-help-panel p {
+  margin: 0;
+}
+
+.signup-help-topics,
+.signup-help-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.signup-help-topics button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #ddbea1;
+  border-radius: 12px;
+  background: #fff;
+  color: #763807;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.signup-help-topics button[aria-pressed="true"] {
+  background: #ffe8ce;
+  border-color: #ae6a32;
+}
+
+.signup-help-reply {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #faeee1;
+}
+
+.signup-help-links a {
+  color: #763807;
+  text-decoration: underline;
+}

@@ -84,7 +84,50 @@ export function HelpChat({ open, onOpen, onClose }) {
 }
 
 function HelpChatContent() {
-  return <HelpThread url="/help/conversation"/>;
+  const [talkToStaff, setTalkToStaff] = useState(false);
+
+  if (talkToStaff) return <>
+    <h3 className="help-chat-staff-heading" tabIndex={-1} ref={node => node?.focus()}>Chat with barangay staff</h3>
+    <HelpThread url="/help/conversation" sendUrl="/help/threads"/>
+  </>;
+
+  return <HelpAssistant onTalkToStaff={() => setTalkToStaff(true)}/>;
+}
+
+function HelpAssistant({ onTalkToStaff }) {
+  const [selectedTopic, setSelectedTopic] = useState(null);
+  const guide = useApiResource('/help/guide');
+  const answer = useRef(null);
+  useEffect(() => {
+    if (selectedTopic) answer.current?.scrollIntoView({ block: 'nearest' });
+  }, [selectedTopic]);
+  return <div className="help-assistant">
+    <div className="help-assistant-body">
+      <div className="help-message help-message-assistant">
+        <strong>Kabarangay Assistant</strong>
+        <p>Kumusta! Pumili ng paksa para matulungan kita.</p>
+      </div>
+      <div ref={answer} role="status" aria-atomic="true">
+        {selectedTopic && <>
+          <div className="help-message help-message-resident"><p>{selectedTopic.question}</p></div>
+          <div className="help-message help-message-assistant"><strong>Kabarangay Assistant</strong><p>{selectedTopic.answer}</p></div>
+        </>}
+      </div>
+      {guide.loading && <p role="status">Loading topics…</p>}
+      {guide.error && <p role="alert">Hindi ma-load ang help topics. <button type="button" className="button secondary" onClick={guide.reload}>Try again</button></p>}
+      {guide.data?.topics.length > 0 && <div className="help-assistant-topics" role="group" aria-label="Help topics">
+        {guide.data.topics.map(topic => (
+          <button key={topic.id ?? topic.question} type="button" className="button secondary" aria-pressed={selectedTopic === topic} onClick={() => setSelectedTopic(topic)}>
+            {topic.question}
+          </button>
+        ))}
+      </div>}
+    </div>
+    <div className="help-assistant-actions">
+      <p>Kailangan pa ng tulong?</p>
+      <button type="button" className="button primary" onClick={onTalkToStaff}>Chat with barangay staff</button>
+    </div>
+  </div>;
 }
 
 export function HelpInbox({ refreshUnread }) {
@@ -164,9 +207,8 @@ function ResidentAvatar({ name }) {
 }
 
 
-function HelpThread({ url, staff = false, refreshList, refreshUnread, onClose }) {
+function HelpThread({ url, sendUrl = url, staff = false, refreshList, refreshUnread, onClose }) {
   const chat = !staff;
-  const [automaticReplyUnavailable, setAutomaticReplyUnavailable] = useState(false);
   const [pendingMessage, setPendingMessage] = useState(null);
   const resource = useApiResource(url, 10000);
   const throughMessageId = resource.data?.messages.findLast(message => message.author === 'resident')?.id;
@@ -221,7 +263,7 @@ function HelpThread({ url, staff = false, refreshList, refreshUnread, onClose })
     </header>}
     {readError && <p className="error" role="alert">{readError} <button type="button" className="button secondary" onClick={() => setReadAttempt(attempt => attempt + 1)}>Retry marking as read</button></p>}
     {chat && !thread && !pendingMessage && <p className="help-chat-welcome">
-      Kumusta! May tanong ka tungkol sa document request, requirements, o pickup? Mag-message lang dito.
+      I-type ang concern mo. Dito rin makikita ang sagot ng barangay staff.
     </p>}
     <ol className="help-messages" aria-label="Conversation" aria-live={chat ? 'polite' : undefined} ref={messageList} onScroll={event => {
       const list = event.currentTarget;
@@ -235,16 +277,10 @@ function HelpThread({ url, staff = false, refreshList, refreshUnread, onClose })
         <p>{pendingMessage.body}</p><small>Sending…</small>
       </li>}
     </ol>
-    {chat && automaticReplyUnavailable && !thread?.staffSeen && !thread?.staffReplied &&
-      <p className="help-thread-notice" role="status">Message sent. Barangay staff can reply here.</p>}
-    <MessageForm staff={staff} chat={chat} endpoint={url} onPending={chat ? body => {
-      if (body) {
-        setAutomaticReplyUnavailable(false);
-        stickToBottom.current = true;
-      }
+    <MessageForm staff={staff} chat={chat} endpoint={sendUrl} onPending={chat ? body => {
+      if (body) stickToBottom.current = true;
       setPendingMessage(body ? { body, afterId: latestMessageId ?? 0 } : null);
     } : undefined} onSent={result => {
-      setAutomaticReplyUnavailable(Boolean(result.automaticReplyUnavailable));
       stickToBottom.current = true;
       resource.replaceData(result);
       refreshList?.();

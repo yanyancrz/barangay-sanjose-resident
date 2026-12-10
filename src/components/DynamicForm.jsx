@@ -8,7 +8,7 @@ import WalkInAlert from './WalkInAlert';
 export default function DynamicForm({ document, onSubmit, initialValues, requester, submitLabel }) {
   const { user: accountUser } = useAuth();
   const user = requester ?? accountUser;
-  const [values, setValues] = useState({ ...user, beneficiaryName: user.fullName, childName: user.fullName, beneficiaryIsSelf: 'yes', priority: [], ...initialValues, requester, submitLabelName: user.fullName });
+  const [values, setValues] = useState({ ...user, requesterName: user.fullName, beneficiaryName: user.fullName, childName: user.fullName, beneficiaryIsSelf: 'yes', priority: [], ...initialValues, requester, submitLabelName: user.fullName });
   const [errors, setErrors] = useState({});
   const [review, setReview] = useState(false);
   const [consent, setConsent] = useState(false);
@@ -50,9 +50,10 @@ export default function DynamicForm({ document, onSubmit, initialValues, request
     } catch (error) { setFailure(apiError(error, 'Your request could not be saved. Please try again.')); setBusy(false); }
   }
   const renderField = f => {
+    const readOnly = f.id !== 'requesterName' && f.readOnly;
     const value = f.type === 'age' ? ageFromDate(values[f.source]) : values[f.id] ?? '';
-    const props = { id: f.id, name: f.id, value, readOnly: f.readOnly, 'aria-invalid': !!errors[f.id], 'aria-describedby': `${f.id}-hint`, onChange: e => change(f.id, e.target.value), min: f.min, max: f.pastOnly ? new Date().toLocaleDateString('en-CA') : f.max };
-    return <div key={f.id} className={f.type === 'textarea' ? 'field full' : 'field'}><label htmlFor={f.id}>{f.label} {f.required && !f.readOnly && <span className="required">*</span>}</label>{f.type === 'textarea' ? <textarea {...props} rows={3}/> : f.type === 'select' ? <select {...props}><option value="">Select an option</option>{f.options.map(o => <option key={o}>{o}</option>)}</select> : <input {...props} type={f.type === 'age' ? 'text' : f.type} /> }<small id={`${f.id}-hint`} className={errors[f.id] ? 'error' : ''}>{errors[f.id] || f.helper || (f.readOnly ? f.type === 'age' ? 'Calculated from the birthdate.' : requester ? 'From the walk-in requester details.' : 'From your resident profile.' : '')}</small></div>;
+    const props = { id: f.id, name: f.id, value, readOnly, 'aria-invalid': !!errors[f.id], 'aria-describedby': `${f.id}-hint`, onChange: e => change(f.id, e.target.value), min: f.min, max: f.pastOnly ? new Date().toLocaleDateString('en-CA') : f.max };
+    return <div key={f.id} className={f.type === 'textarea' ? 'field full' : 'field'}><label htmlFor={f.id}>{f.label} {f.required && !readOnly && <span className="required">*</span>}</label>{f.type === 'textarea' ? <textarea {...props} rows={3}/> : f.type === 'select' ? <select {...props}><option value="">Select an option</option>{f.options.map(o => <option key={o}>{o}</option>)}</select> : <input {...props} type={f.type === 'age' ? 'text' : f.type} /> }<small id={`${f.id}-hint`} className={errors[f.id] ? 'error' : ''}>{errors[f.id] || f.helper || (readOnly ? f.type === 'age' ? 'Calculated from the birthdate.' : requester ? 'From the walk-in requester details.' : 'From your resident profile.' : '')}</small></div>;
   };
   return <>{!submitLabel && <div className="stepper"><span className="active"><b>{review ? <Check size={14}/> : '1'}</b>Fill in details</span><i/><span className={review ? 'active' : ''}><b>2</b>Review request</span><i/><span><b>3</b>Confirmation</span></div>}
     {document.formTemplatePending && <div className="notice"><Info size={19}/><span><strong>Provisional form.</strong> The printed template is pending. These fields and requirements need barangay confirmation.</span></div>}

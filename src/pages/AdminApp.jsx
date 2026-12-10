@@ -15,7 +15,7 @@ import ClaimPeriod from '../components/ClaimPeriod';
 import RequestReview from '../components/RequestReview';
 import ReportExport from '../components/ReportExport';
 import RequestReportModal from '../components/RequestReportModal';
-import { manilaReportDay } from '../utils/reportExport';
+import { buildExcelWorkbook, downloadReport, manilaReportDay } from '../utils/reportExport';
 import DocumentPrint from '../components/DocumentPrint';
 import AdminSettings from './AdminSettings';
 import WalkInRequest, { WalkInTemplate } from './WalkInRequest';
@@ -62,7 +62,41 @@ function AdminLayout(){const {counts}=useAdminRequestNavigation();const helpUnre
     }}</Remote>
   </>;
 } 
-function Residents(){const [q,setQ]=useState(''),[page,setPage]=useState(1);const r=useApiResource(`/admin/residents?${new URLSearchParams({q,page})}`);return <><Heading title="Residents" subtitle="View resident information and their submitted reference documents."/><div className="admin-toolbar"><label className="search"><Search size={18}/><input placeholder="Search name, username, or resident ID…" aria-label="Search residents" value={q} onChange={e=>{setQ(e.target.value);setPage(1);}}/></label><span className="muted">Registration requires no Admin approval.</span></div><Remote resource={r}>{data=><section className="panel">{data.items.length?<div className="table-scroll"><table><thead><tr><th>RESIDENT</th><th>RESIDENT ID</th><th>REGISTERED</th><th>PROFILE SETUP</th><th/></tr></thead><tbody>{data.items.map(person=><tr key={person.residentId}><td><Link to={`/admin/residents/${person.residentId}`}><strong>{person.fullName}</strong><small>{person.email}</small></Link></td><td><code>{person.residentId}</code></td><td>{formatDate(person.registeredAt)}</td><td>{Number(person.hasProfile)?'Profile saved':'Not yet completed'}</td><td><Link to={`/admin/residents/${person.residentId}`}>View<ArrowRight size={15}/></Link></td></tr>)}</tbody></table></div>:<div className="admin-empty">No residents match your search.</div>}<Pagination data={data} onPage={setPage}/></section>}</Remote></>;}
+function Residents(){const [q,setQ]=useState(''),[page,setPage]=useState(1);const r=useApiResource(`/admin/residents?${new URLSearchParams({q,page})}`); 
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState('');
+
+  async function exportResidents() {
+    setExporting(true);
+    setExportError('');
+    try {
+      const rows = [['Resident', 'Email', 'Resident ID', 'Registered', 'Profile setup']];
+      let result;
+      let exportPage = 1;
+      do {
+        result = await adminService.residents(q, exportPage);
+        for (const person of result.items) {
+          rows.push([person.fullName, person.email, person.residentId, formatDate(person.registeredAt),
+            Number(person.hasProfile) ? 'Profile saved' : 'Not yet completed']);
+        }
+        exportPage++;
+      } while (result.page * result.pageSize < result.total);
+
+      const workbook = buildExcelWorkbook([{ title: 'Residents', rows }]);
+      downloadReport(workbook, `kabarangay-residents-${manilaReportDay(new Date())}.xlsx`);
+    } catch (error) {
+      setExportError(apiError(error));
+    } finally {
+      setExporting(false);
+    }
+  }
+
+  return <><Heading title="Residents" subtitle="View resident information and their submitted reference documents.">
+      <button type="button" className="button secondary" onClick={exportResidents} disabled={exporting || r.loading || Boolean(r.error) || !r.data?.total}>
+        <Download size={17}/>{exporting ? 'Exporting...' : 'Export Excel'}
+      </button>
+    </Heading>
+    {exportError && <p role="alert" className="error">{exportError}</p>}<div className="admin-toolbar"><label className="search"><Search size={18}/><input placeholder="Search name, username, or resident ID…" aria-label="Search residents" value={q} onChange={e=>{setQ(e.target.value);setPage(1);}}/></label><span className="muted">Registration requires no Admin approval.</span></div><Remote resource={r}>{data=><section className="panel">{data.items.length?<div className="table-scroll"><table><thead><tr><th>RESIDENT</th><th>RESIDENT ID</th><th>REGISTERED</th><th>PROFILE SETUP</th><th/></tr></thead><tbody>{data.items.map(person=><tr key={person.residentId}><td><Link to={`/admin/residents/${person.residentId}`}><strong>{person.fullName}</strong><small>{person.email}</small></Link></td><td><code>{person.residentId}</code></td><td>{formatDate(person.registeredAt)}</td><td>{Number(person.hasProfile)?'Profile saved':'Not yet completed'}</td><td><Link to={`/admin/residents/${person.residentId}`}>View<ArrowRight size={15}/></Link></td></tr>)}</tbody></table></div>:<div className="admin-empty">No residents match your search.</div>}<Pagination data={data} onPage={setPage}/></section>}</Remote></>;}
 function Resident(){const {residentId}=useParams();const r=useApiResource(`/admin/residents/${encodeURIComponent(residentId)}`);return <><Link to="/admin/residents" className="back-link"><ArrowLeft size={16}/>All residents</Link><Heading title="Resident details" subtitle="Reference information only. There is no registration approval or rejection action."/><Remote resource={r}>{data=><><section className="panel"><div className="admin-resident-meta"><div><small>Username</small><strong>{data.account.username}</strong></div><div><small>Registered</small><strong>{formatDate(data.account.registeredAt)}</strong></div><div><small>Resident ID</small><code>{data.account.residentId}</code></div></div>{data.profile?<ResidentDetailsPanel resident={data.profile} loadDocument={id=>adminService.document(residentId,id)}/>:<div className="notice">This account has not completed profile setup yet. Email: {data.account.email}</div>}</section><ResidentHistory initial={data.requests} residentId={residentId}/></>}</Remote></>;}
 function WalkInHistory(){const [q,setQ]=useState(''),[type,setType]=useState(''),[page,setPage]=useState(1),[selected,setSelected]=useState(''),[showReport,setShowReport]=useState(false);const types=useApiResource('/document-types');const query=new URLSearchParams({q,type,source:'walk-in',includeArchived:'true',page});const requests=useApiResource('/admin/requests?'+query);return <><Heading title="Walk-in History" subtitle="View recorded walk-in requests, print counts, and the staff or admin who processed them."><button className="button primary" onClick={()=>setShowReport(true)}><Download size={16}/>Generate Record</button></Heading>{showReport&&<WalkInReportModal onClose={()=>setShowReport(false)}/>}<div className="admin-toolbar"><label className="search"><Search size={18}/><input aria-label="Search walk-in history" placeholder="Search reference, document, or requester" value={q} onChange={e=>{setQ(e.target.value);setPage(1);}}/></label><select aria-label="Walk-in document type" value={type} onChange={e=>{setType(e.target.value);setPage(1);}}><option value="">All document types</option>{types.data?.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></div><Remote resource={requests}>{data=><section className="panel walk-in-requests-table-panel"><div className="table-scroll"><table className="walk-in-requests-table"><thead><tr><th>DOCUMENT / REFERENCE</th><th>RESIDENT</th><th>DATE</th><th>PRINT COUNT</th><th>PROCESSED BY</th><th>RECORD</th></tr></thead><tbody>{data.items.map(item=><tr key={item.id}><td><strong>{item.documentName}</strong><small>{item.referenceNumber}{item.archivedAt?' · Removed from Templates':''}</small></td><td><strong>{item.requesterFullName}</strong><small>{item.requesterEmail||'Walk-in resident'}</small></td><td>{formatDate(item.submittedAt)}</td><td><strong>{item.printCount||0}</strong></td><td><span className={'walk-in-processor-role '+(item.processedByRole==='Admin'?'admin':item.processedByRole==='Staff'?'staff':'unknown')}>{item.processedByRole||'Role unavailable'}</span><small className="walk-in-processor-name">{item.processedBy||'Processor unavailable'}</small></td><td><button className="button secondary walk-in-view-template-button" onClick={()=>setSelected(item.id)}><Eye size={15}/>View record</button></td></tr>)}</tbody></table></div><Pagination data={data} onPage={setPage}/></section>}</Remote>{selected&&<WalkInRecordViewer requestId={selected} onClose={()=>setSelected('')}/>}</>;}
 function ResidentHistory({initial,residentId}){const [page,setPage]=useState(1);const r=useApiResource(`/admin/requests?${new URLSearchParams({residentId,page})}`);return <section className="panel admin-section"><h2>Document request history</h2><Remote resource={r}>{data=><><AdminRequestTable items={data.items}/><Pagination data={data} onPage={setPage}/></>}</Remote></section>;}
