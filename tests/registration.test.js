@@ -22,9 +22,11 @@ test('all three document combinations have their own required documents', () => 
   assert.ok(validateRegistrationStep(2, values, { ...files('A'), idAddressDeclared: false }).idAddressDeclared);
   for (const option of ['B', 'C']) assert.ok(validateRegistrationStep(2, values, { ...files(option), supportingFile: null }).supportingFile);
 });
-test('matching confirmation and supported ID selection are mandatory; TIN ID is excluded', () => {
-  assert.equal(acceptedIdTypes.includes('TIN ID'), false);
-  assert.ok(validateRegistrationStep(2, values, { ...files('B'), idType: 'TIN ID' }).idType);
+test('matching confirmation and supported ID selection are mandatory', () => {
+  for (const idType of ['PhilHealth ID', 'Pag-IBIG ID', 'TIN ID']) {
+    assert.deepEqual(validateRegistrationStep(2, values, { ...files('B'), idType }), {});
+  }
+  assert.ok(validateRegistrationStep(2, values, { ...files('B'), idType: 'Unsupported ID' }).idType);
   assert.ok(validateRegistrationStep(2, values, { ...files('B'), confirmed: false }).confirmed);
   assert.ok(validateRegistrationStep(2, values, { ...files('A'), option: 'invalid' }).option);
 });

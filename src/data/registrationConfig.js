@@ -23,7 +23,7 @@ export const initialRegistration = {
   address: { houseNumber: '', street: '', subdivision: '', barangay: 'San Jose', municipality: 'Rodriguez', province: 'Rizal' },
 };
 export const BARANGAY_ID = 'Barangay ID';
-export const acceptedIdTypes = ["Philippine National ID", "Driver’s License", 'Passport', 'UMID', 'SSS ID', 'GSIS ID', 'Postal ID', 'Voter’s ID', 'Senior Citizen ID', 'PWD ID', BARANGAY_ID];
+export const acceptedIdTypes = ["Philippine National ID", "Driver’s License", 'Passport', 'UMID', 'SSS ID', 'GSIS ID', 'Postal ID', 'Voter’s ID', 'Senior Citizen ID', 'PWD ID', 'PhilHealth ID', 'Pag-IBIG ID', 'TIN ID', BARANGAY_ID];
 export const documentCombinations = [
   { id: 'A', title: 'Valid ID with Barangay San Jose address', description: 'Upload a valid ID showing your Barangay San Jose residential address. Hold that same ID in your selfie.', additionalType: null },
   { id: 'B', title: 'Valid ID + HOA Certification', description: 'The HOA Certification confirms your Barangay San Jose residency.', additionalType: 'HOA Certification' },

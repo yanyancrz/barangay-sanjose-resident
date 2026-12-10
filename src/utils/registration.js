@@ -28,7 +28,7 @@ export function validateRegistrationStep(step, values, documents = {}) {
   if (step === 2) {
     const combination = documentCombinations.find(option => option.id === documents.option);
     if (!combination) errors.option = 'Select a document combination.';
-    if (!acceptedIdTypes.includes(documents.idType)) errors.idType = 'Select an accepted valid ID type. TIN ID is not accepted.';
+    if (!acceptedIdTypes.includes(documents.idType)) errors.idType = 'Select an accepted valid ID type.';
     if (!documents.validId) errors.validId = 'Please upload the front of your valid ID.';
     if (!documents.validIdBack) errors.validIdBack = 'Please upload the back of your valid ID.';
     if (!documents.selfieWithId) errors.selfieWithId = 'Please select a selfie holding your valid ID.';
